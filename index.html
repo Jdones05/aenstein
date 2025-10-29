@@ -1,0 +1,89 @@
+<!DOCTYPE html> 
+<html lang="en">    
+    <head> 
+        <meta charset="UTF-8">        
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">        
+        <title>Albert Einstein's Website!</title>
+     <link rel="stylesheet" href="styles.css">>
+    </head>
+
+    <body>
+        <header>
+            <img src="einstein-tongue-out.jpg" alt="Albert Einstein sticking his tongue out.">
+            <h1>Albert Einstein</h1>
+            <p>Physicist || Humanitarian || Genuis</p>
+        </header>
+
+        <section id="good">
+        <h2>Good Things About Albert Einstein</h2>
+        <p>Albert Einstein was a genuis physicist and was someone who pushed for civil rights and valued peace and science.</p>
+        </section>
+
+        <section id="hobbies">
+        <h2>Hobbies</h2>
+        <ul>
+            <li>Sailing</li>
+            <li>Playing the Violin</li>
+            <li>Reading Science</li>
+        </section>
+
+        <section id="gallery">
+        <h2>Image Collection</h2>
+        <div class="gallery">
+            <img src="einstein1.jpg" alt="Einstein working on a blackboard">
+            <img src="einstein2.jpg" alt="Einstein helping students with sciece">
+            <img src="einstein3.jpg" alt="Einstein playing the violin">
+        </div>
+        </section>
+
+        <section id="papers">
+        <h2>Published Papers</h2>
+        <div id="papers"></div>
+        </section>
+
+        <section id="blog">
+            <h2>Einstein's Blog</h2>
+            <div class="blog">
+                <div class="blog-post">
+                    <h3>The Importance of Imagination</h3>
+                    <p>Imagination is more important than knowledge. For knowledge is limited to all we now know and understand, while imagination embraces the entire world, and all there ever will be to know and understand. - Albert Einstein</p>
+                </div>
+                 <div class="blog-post">
+                    <h3>On Simplicity</h3>
+                    <p>Everything should be made as simple as possible, but not simpler. - Albert Einstein</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>Albert Einsteins Website :D</footer>
+
+
+
+    <script> 
+        async function getBooks() {
+
+        try{
+            const response = await fetch('https://upadhayay.github.io/db.json');
+            const data = await response.json();
+            const paperDiv = document.getElementById('Papers');
+            paperDiv.innerHTML = '';
+
+        for(let paper of data){
+            const newPaperDiv = document.createElement('div');
+            newPaperDiv.innerHTML= `
+            <div class="paper-icon">📄</div>
+            <div class="paper-title">${paper.title}</div>
+            <div>Author: ${paper.author}</div>
+            <div>Year: ${paper.year}</div>
+            `;
+            paperDiv.appendChild(newPaperDiv);
+        }
+        } catch {
+        console.error('Error fetching the books data: '+ error);
+        }
+        }
+     getBooks();
+    </script>
+
+</body>
+</html>
